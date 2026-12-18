@@ -1,0 +1,13 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Starter rule: signed-in users can access only records belonging to their UID.
+    // For multiple phones, sign in with the SAME clinic owner account on each device.
+    match /{collection}/{docId} {
+      allow read, write: if request.auth != null
+        && resource.data.ownerUid == request.auth.uid;
+      allow create: if request.auth != null
+        && request.resource.data.ownerUid == request.auth.uid;
+    }
+  }
+}
